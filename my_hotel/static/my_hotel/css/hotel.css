@@ -1,0 +1,97 @@
+.hotel-header {
+    background-color: #e6f2ff;
+    color: #333;
+    padding: 16px 20px;
+    border-radius: 8px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.hotel-header h1 {
+    font-size: 1.8rem;
+    font-weight: 500;
+    margin: 0;
+    color: #2c3e50;
+}
+
+.login-button {
+    color: #333;
+    border: 1px solid #333;
+    padding: 8px 16px;
+    border-radius: 20px;
+    font-weight: 500;
+    text-decoration: none;
+    transition: background-color 0.2s ease;
+    box-shadow: none;
+}
+
+.login-button:hover {
+    background-color: #fff9db;
+    border-color: #ffc107;
+}
+
+.auth-badge {
+    background: #fff3cd !important;
+    color: #856404 !important;
+    font-weight: 500 !important;
+    border: 1px solid #ffd700 !important;
+    padding: 4px 8px !important;
+    border-radius: 4px !important;
+}
+
+.services-section {
+    background-color: #e6f2ff;
+    padding: 24px 0;
+    border-radius: 8px;
+    margin-top: 16px;
+}
+
+.service-card {
+    background: white;
+    border: 1px solid #d1e0eb;
+    border-radius: 8px;
+    padding: 16px;
+    transition: border-color 0.2s ease;
+    box-shadow: none;
+}
+
+.service-card:hover {
+    border-color: #ffd700;
+}
+
+.service-card h3 {
+    font-size: 1.2rem;
+    font-weight: 500;
+    margin: 0 0 8px 0;
+    color: #2c3e50;
+}
+
+.service-card .service-description {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin: 0 0 12px 0;
+    line-height: 1.4;
+}
+
+.service-card .price {
+    font-size: 1.1rem;
+    font-weight: 600;
+    color: #dc3545;
+    margin: 0;
+}
+
+@media (max-width: 768px) {
+    .hotel-header {
+        flex-direction: column;
+        gap: 12px;
+        padding: 12px;
+    }
+    .hotel-header h1 {
+        font-size: 1.5rem;
+    }
+    .service-card {
+        padding: 12px;
+    }
+}

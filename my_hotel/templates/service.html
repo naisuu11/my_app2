@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    {% load static %}
+    <meta charset="UTF-8">
+    <title>Услуги гостиницы</title>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/uikit@3.24.2/dist/css/uikit.min.css">
+    <link rel="stylesheet" type="text/css" href="{% static 'my_hotel/css/hotel.css' %}">
+</head>
+<body class="uk-background-muted">
+    <div class="uk-container uk-margin-large-top">
+        <header class="hotel-header uk-flex uk-flex-between uk-flex-middle">
+            <h1>Гранд Отель «Аура»</h1>
+            <div>
+                {% if is_authenticated %}
+                    <span class="uk-badge auth-badge uk-margin-small-right">Вы: {{ user_role }}</span>
+                    <a href="{% url 'logout' %}" class="uk-button uk-button-default uk-button-small">Выйти</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="login-button">Войти</a>
+                {% endif %}
+            </div>
+        </header>
+
+        <h2 class="uk-heading-line"><span>Наши услуги</span></h2>
+
+        <div class="services-section">
+            {% if services %}
+                <div class="uk-grid-small uk-child-width-1-2@s uk-child-width-1-3@m" uk-grid>
+                    {% for item in services %}
+                        <div>
+                            <div class="service-card uk-card uk-card-default uk-card-body">
+                                <h3>{{ item.name }}</h3>
+                                <p class="service-description">{{ item.description }}</p>
+                                <p class="price">{{ item.price }} руб.</p>
+                            </div>
+                        </div>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="uk-alert uk-alert-warning" uk-alert>
+                    <p>Пока нет доступных услуг.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.24.2/dist/js/uikit.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/uikit@3.24.2/dist/js/uikit-icons.min.js"></script>
+</body>
+</html>
